@@ -1,0 +1,14 @@
+﻿#nullable disable
+using BinarySerializer;
+
+namespace MultimediaFusionExtractor.Data;
+
+public class Frame : BinarySerializable
+{
+    public ChunkList Chunks { get; set; }
+
+    public override void SerializeImpl(SerializerObject s)
+    {
+        Chunks = s.SerializeObject<ChunkList>(Chunks, name: nameof(Chunks));
+    }
+}
